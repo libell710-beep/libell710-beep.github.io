@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="나만의 책과 독서 기록을 관리하는 MY LIBRARY">
+  <title>MY LIBRARY | Your Books, Your Stories</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="home">
+        <span class="brand-mark">M</span>
+        <span>MY LIBRARY<small>YOUR PERSONAL READING SPACE</small></span>
+      </a>
+
+      <div class="side-label">LIBRARY</div>
+      <nav class="nav-menu" aria-label="주 메뉴">
+        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span>홈</button>
+        <button class="nav-link" data-page="books"><span class="nav-icon">▤</span>나의 도서</button>
+        <button class="nav-link" data-page="add"><span class="nav-icon">＋</span>도서 등록</button>
+        <button class="nav-link" data-page="logs"><span class="nav-icon">▧</span>독서 기록</button>
+        <button class="nav-link" data-page="quotes"><span class="nav-icon">“</span>필사노트</button>
+        <button class="nav-link" data-page="favorites"><span class="nav-icon">♡</span>즐겨찾기</button>
+        <button class="nav-link" data-page="statistics"><span class="nav-icon">▥</span>독서 통계</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="side-quote">“책은 한 권 한 권이<br>하나의 세계다.”</div>
+        <span class="side-caption">A QUIET SPACE FOR YOUR STORIES</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="메뉴 열기">☰</button>
+        <div class="breadcrumb">MY LIBRARY <span>/</span> <strong id="currentSection">HOME</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="primary-button small" data-page="add">＋ 책 추가</button>
+        </div>
+      </header>
+
+      <div class="page-container">
+        <!-- HOME -->
+        <section class="page active" id="page-home">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR PERSONAL LIBRARY</p>
+              <h1>나의 서재에 오신 것을 환영합니다.</h1>
+              <p class="page-description">오늘도 한 페이지씩, 나만의 이야기를 쌓아가세요.</p>
+            </div>
+          </div>
+
+          <div class="welcome-panel">
+            <div>
+              <p class="eyebrow light">A NEW CHAPTER BEGINS</p>
+              <h2>책과 함께하는<br>나만의 시간을 기록하세요.</h2>
+              <p>읽고 싶은 책부터 오래 기억하고 싶은 문장까지.</p>
+              <button class="light-button" data-page="add">나의 책 등록하기 <span>↗</span></button>
+            </div>
+            <div class="welcome-decoration" aria-hidden="true">
+              <div class="decor-book book-one"></div>
+              <div class="decor-book book-two"></div>
+              <div class="decor-book book-three"></div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><span>전체 도서</span><strong id="homeTotal">0</strong><small>MY COLLECTION</small></article>
+            <article class="stat-card"><span>읽는 중</span><strong id="homeReading">0</strong><small>CURRENTLY READING</small></article>
+            <article class="stat-card"><span>완독</span><strong id="homeCompleted">0</strong><small>BOOKS COMPLETED</small></article>
+            <article class="stat-card"><span>읽고 싶은 책</span><strong id="homeWant">0</strong><small>WANT TO READ</small></article>
+          </div>
+
+          <div class="content-grid home-content-grid">
+            <section class="content-card">
+              <div class="section-title-row">
+                <div><p class="eyebrow">KEEP READING</p><h2>지금 읽고 있는 책</h2></div>
+                <button class="text-button" data-page="books">전체 보기 ↗</button>
+              </div>
+              <div id="homeReadingList" class="horizontal-book-list"></div>
+            </section>
+            <section class="content-card">
+              <div class="section-title-row">
+                <div><p class="eyebrow">RECENTLY ADDED</p><h2>최근 등록한 책</h2></div>
+                <button class="text-button" data-page="books">전체 보기 ↗</button>
+              </div>
+              <div id="homeRecentList" class="recent-list"></div>
+            </section>
+          </div>
+
+          <section class="content-card goal-card">
+            <div class="section-title-row">
+              <div><p class="eyebrow">MONTHLY CHALLENGE</p><h2>이번 달 독서 목표</h2></div>
+              <button class="text-button" id="editGoalButton">목표 수정 ✎</button>
+            </div>
+            <div class="goal-content">
+              <div><strong id="goalProgressText">0 / 5권</strong><p id="goalMessage">이번 달 목표를 세우고 독서를 시작해 보세요.</p></div>
+              <div class="goal-progress-wrap"><div class="progress-track"><div id="goalProgressBar" class="progress-fill"></div></div><span id="goalPercent">0%</span></div>
+            </div>
+          </section>
+        </section>
+
+        <!-- BOOKS -->
+        <section class="page" id="page-books">
+          <div class="page-heading split-heading">
+            <div><p class="eyebrow">MY COLLECTION</p><h1>나의 도서</h1><p class="page-description">내가 소장한 책을 한곳에서 관리하세요.</p></div>
+            <button class="primary-button" data-page="add">＋ 도서 등록</button>
+          </div>
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input type="search" id="bookSearch" placeholder="책 제목 또는 작가 검색"></label>
+            <select id="genreFilter" aria-label="장르 필터"><option value="">전체 장르</option><option>소설</option><option>에세이</option><option>인문</option><option>자기계발</option><option>경제·경영</option><option>과학</option><option>역사</option><option>시·문학</option><option>만화</option><option>기타</option></select>
+            <select id="statusFilter" aria-label="독서 상태 필터"><option value="">전체 상태</option><option value="want">읽고 싶은 책</option><option value="reading">읽는 중</option><option value="completed">완독</option></select>
+            <select id="sortBooks" aria-label="정렬"><option value="newest">최근 등록순</option><option value="title">제목순</option><option value="rating">별점 높은 순</option></select>
+          </div>
+          <div id="bookGrid" class="book-grid"></div>
+          <p id="bookCount" class="result-count"></p>
+        </section>
+
+        <!-- ADD / EDIT -->
+        <section class="page" id="page-add">
+          <div class="page-heading"><p class="eyebrow">ADD TO YOUR LIBRARY</p><h1 id="bookFormTitle">새로운 책 등록</h1><p class="page-description">책에 대한 정보를 입력해 나만의 서재에 추가하세요.</p></div>
+          <form id="bookForm" class="form-card">
+            <input type="hidden" id="bookId">
+            <div class="form-layout">
+              <div class="cover-upload-column">
+                <div class="cover-preview" id="coverPreview"><span class="cover-placeholder">BOOK<br>COVER</span></div>
+                <label class="upload-button" for="coverInput">표지 이미지 선택</label>
+                <input type="file" id="coverInput" accept="image/png,image/jpeg,image/webp" hidden>
+                <p class="field-help">JPG, PNG, WEBP / 2MB 이하 권장</p>
+                <button type="button" class="text-button remove-cover" id="removeCoverButton">이미지 제거</button>
+              </div>
+              <div class="form-fields">
+                <div class="field-group"><label for="bookTitle">책 제목 <em>*</em></label><input id="bookTitle" required maxlength="80" placeholder="책 제목을 입력하세요."></div>
+                <div class="two-fields">
+                  <div class="field-group"><label for="bookAuthor">작가 <em>*</em></label><input id="bookAuthor" required maxlength="50" placeholder="작가 이름"></div>
+                  <div class="field-group"><label for="bookPublisher">출판사</label><input id="bookPublisher" maxlength="50" placeholder="출판사"></div>
+                </div>
+                <div class="two-fields">
+                  <div class="field-group"><label for="bookYear">출판 연도</label><input id="bookYear" type="number" min="0" max="2100" placeholder="예: 2025"></div>
+                  <div class="field-group"><label for="bookGenre">장르</label><select id="bookGenre"><option>소설</option><option>에세이</option><option>인문</option><option>자기계발</option><option>경제·경영</option><option>과학</option><option>역사</option><option>시·문학</option><option>만화</option><option>기타</option></select></div>
+                </div>
+                <div class="two-fields">
+                  <div class="field-group"><label for="bookStatus">독서 상태</label><select id="bookStatus"><option value="want">읽고 싶은 책</option><option value="reading">읽는 중</option><option value="completed">완독</option></select></div>
+                  <div class="field-group"><label for="bookRating">별점</label><select id="bookRating"><option value="0">평가 전</option><option value="1">★☆☆☆☆</option><option value="2">★★☆☆☆</option><option value="3">★★★☆☆</option><option value="4">★★★★☆</option><option value="5">★★★★★</option></select></div>
+                </div>
+                <div class="two-fields">
+                  <div class="field-group"><label for="totalPages">전체 페이지</label><input id="totalPages" type="number" min="1" placeholder="예: 300"></div>
+                  <div class="field-group"><label for="currentPage">현재 페이지</label><input id="currentPage" type="number" min="0" placeholder="예: 120"></div>
+                </div>
+                <label class="checkbox-label"><input type="checkbox" id="bookFavorite"> <span>즐겨찾기에 추가</span></label>
+                <div class="form-actions"><button type="button" class="secondary-button" data-page="books">취소</button><button type="submit" class="primary-button" id="saveBookButton">도서 저장하기</button></div>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- LOGS -->
+        <section class="page" id="page-logs">
+          <div class="page-heading split-heading"><div><p class="eyebrow">YOUR READING JOURNAL</p><h1>독서 기록</h1><p class="page-description">책을 읽으며 느낀 생각과 문장을 기록하세요.</p></div><button class="primary-button" id="addLogButton">＋ 기록 작성</button></div>
+          <div id="logList" class="log-list"></div>
+        </section>
+
+        <!-- QUOTES -->
+        <section class="page" id="page-quotes">
+          <div class="page-heading split-heading">
+            <div><p class="eyebrow">MY QUOTE COLLECTION</p><h1>나만의 필사노트</h1><p class="page-description">오래 기억하고 싶은 문장과 그때의 생각을 모아보세요.</p></div>
+            <button class="primary-button" id="addQuoteButton">＋ 문장 기록</button>
+          </div>
+          <div class="quote-toolbar">
+            <label class="search-box"><span>⌕</span><input type="search" id="quoteSearch" placeholder="문장, 책 제목 또는 감상 검색"></label>
+          </div>
+          <div id="quoteGrid" class="quote-grid"></div>
+          <p id="quoteCount" class="result-count"></p>
+        </section>
+
+        <!-- FAVORITES -->
+        <section class="page" id="page-favorites">
+          <div class="page-heading"><p class="eyebrow">SAVED BOOKS</p><h1>즐겨찾기</h1><p class="page-description">다시 읽고 싶거나 기억하고 싶은 책을 모아보세요.</p></div>
+          <div id="favoriteGrid" class="book-grid"></div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="page" id="page-statistics">
+          <div class="page-heading"><p class="eyebrow">YOUR READING DATA</p><h1>독서 통계</h1><p class="page-description">숫자로 돌아보는 나의 독서 습관.</p></div>
+          <div class="stats-grid statistics-top">
+            <article class="stat-card"><span>전체 도서</span><strong id="statTotal">0</strong><small>ALL BOOKS</small></article>
+            <article class="stat-card"><span>완독 도서</span><strong id="statCompleted">0</strong><small>COMPLETED</small></article>
+            <article class="stat-card"><span>완독률</span><strong id="statRate">0%</strong><small>COMPLETION RATE</small></article>
+            <article class="stat-card"><span>평균 별점</span><strong id="statRating">-</strong><small>AVERAGE RATING</small></article>
+          </div>
+          <div class="content-grid">
+            <section class="content-card"><p class="eyebrow">GENRE</p><h2>장르별 도서</h2><div id="genreStats" class="bar-chart"></div></section>
+            <section class="content-card"><p class="eyebrow">ACHIEVEMENTS</p><h2>독서 배지</h2><div id="badgeList" class="badge-grid"></div></section>
+          </div>
+          <section class="content-card monthly-card"><p class="eyebrow">MONTHLY READING</p><h2>월별 완독 도서</h2><div id="monthlyStats" class="monthly-bars"></div></section>
+        </section>
+      </div>
+      <footer class="footer">MY LIBRARY <span>·</span> YOUR BOOKS, YOUR STORIES.</footer>
+    </main>
+  </div>
+
+  <!-- 도서 상세 모달 -->
+  <div class="modal-backdrop" id="bookModal" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
+      <button class="modal-close" data-close-modal aria-label="닫기">×</button>
+      <div id="bookDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- 독서 기록 모달 -->
+  <div class="modal-backdrop" id="logModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
+      <button class="modal-close" data-close-modal aria-label="닫기">×</button>
+      <h2 id="logModalTitle">독서 기록 작성</h2>
+      <form id="logForm">
+        <input type="hidden" id="logId">
+        <div class="field-group"><label for="logBook">도서 선택 <em>*</em></label><select id="logBook" required></select></div>
+        <div class="field-group"><label for="logDate">독서 날짜</label><input id="logDate" type="date" required></div>
+        <div class="field-group"><label for="logRating">별점</label><select id="logRating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></div>
+        <div class="field-group"><label for="logReview">감상평</label><textarea id="logReview" rows="4" maxlength="1000" placeholder="책을 읽고 느낀 점을 기록하세요."></textarea></div>
+        <div class="field-group"><label for="logQuote">인상 깊은 문장</label><textarea id="logQuote" rows="3" maxlength="500" placeholder="기억하고 싶은 문장을 적어보세요."></textarea></div>
+        <div class="form-actions"><button type="button" class="secondary-button" data-close-modal>취소</button><button type="submit" class="primary-button">기록 저장</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 필사노트 작성 모달 -->
+  <div class="modal-backdrop" id="quoteModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+      <button class="modal-close" data-close-modal aria-label="닫기">×</button>
+      <h2 id="quoteModalTitle">마음에 남은 문장</h2>
+      <form id="quoteForm">
+        <input type="hidden" id="quoteId">
+        <div class="field-group"><label for="quoteBook">출처 도서 <em>*</em></label><select id="quoteBook" required></select></div>
+        <div class="field-group"><label for="quoteText">기억하고 싶은 문장 <em>*</em></label><textarea id="quoteText" rows="5" maxlength="1000" required placeholder="책에서 발견한 문장을 적어보세요."></textarea><div class="quote-count"><span id="quoteTextCount">0</span> / 1000</div></div>
+        <div class="two-fields">
+          <div class="field-group"><label for="quotePage">페이지</label><input type="number" id="quotePage" min="1" placeholder="예: 42"></div>
+          <div class="field-group"><label for="quoteDate">기록 날짜</label><input type="date" id="quoteDate" required></div>
+        </div>
+        <div class="field-group"><label for="quoteNote">나의 생각 (선택)</label><textarea id="quoteNote" rows="3" maxlength="500" placeholder="이 문장이 마음에 남은 이유를 적어보세요."></textarea></div>
+        <div class="form-actions"><button type="button" class="secondary-button" data-close-modal>취소</button><button type="submit" class="primary-button">문장 저장</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 목표 설정 모달 -->
+  <div class="modal-backdrop" id="goalModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close-modal aria-label="닫기">×</button>
+      <h2>이번 달 독서 목표</h2>
+      <p class="modal-description">이번 달 완독하고 싶은 책의 권수를 설정하세요.</p>
+      <form id="goalForm">
+        <div class="field-group"><label for="goalTarget">목표 도서 수</label><input type="number" id="goalTarget" min="1" max="100" value="5" required></div>
+        <div class="form-actions"><button type="button" class="secondary-button" data-close-modal>취소</button><button class="primary-button" type="submit">목표 저장</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/logs.js"></script>
+  <script src="js/quotes.js"></script>
+  <script src="js/statistics.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
